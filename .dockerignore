@@ -1,0 +1,11 @@
+# Git / IDE
+.git
+.gitignore
+.idea
+*.iml
+.cursor
+
+# Build outputs（极简镜像需 COPY 本机 JAR，勿排除 funagent-server/target）
+funagent-e2e-cases/target/
+**/node_modules/
+**/dist/

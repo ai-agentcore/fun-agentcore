@@ -1,0 +1,3584 @@
+{
+  "CreateKnowledgeBase": {
+    "method": "POST",
+    "path": "/workspaces/{workspaceId}/knowledge-bases",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "clientToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "maxLength": 127
+            },
+            "metadataSchema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "STRING",
+                      "LONG",
+                      "DOUBLE",
+                      "BOOLEAN",
+                      "DATETIME"
+                    ]
+                  },
+                  "valueMode": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "CONSTANT",
+                      "SYSTEM_VARIABLE"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              }
+            },
+            "embeddingModel": {
+              "type": "string",
+              "enum": [
+                "text-embedding-v3",
+                "text-embedding-v4",
+                "qwen3.7-text-embedding",
+                "qwen3.7-text-embedding-flash"
+              ]
+            },
+            "embeddingDimension": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "tenantId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Creating",
+                "Active",
+                "CreateFailed",
+                "Deleting",
+                "DeleteFailed",
+                "Deleted"
+              ]
+            },
+            "embeddingModel": {
+              "type": "string",
+              "enum": [
+                "text-embedding-v3",
+                "text-embedding-v4",
+                "qwen3.7-text-embedding",
+                "qwen3.7-text-embedding-flash"
+              ]
+            },
+            "embeddingDimension": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "nullable": true
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "regionId": {
+              "type": "string"
+            },
+            "metadataSchema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "STRING",
+                      "LONG",
+                      "DOUBLE",
+                      "BOOLEAN",
+                      "DATETIME"
+                    ]
+                  },
+                  "valueMode": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "CONSTANT",
+                      "SYSTEM_VARIABLE"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ListKnowledgeBases": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "maxResults",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": "100",
+          "minimum": "0",
+          "default": "20"
+        }
+      },
+      {
+        "name": "nextToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "nextToken": {
+          "type": "string"
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "knowledgeBaseId": {
+                "type": "string"
+              },
+              "tenantId": {
+                "type": "string"
+              },
+              "workspaceId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Creating",
+                  "Active",
+                  "CreateFailed",
+                  "Deleting",
+                  "DeleteFailed",
+                  "Deleted"
+                ]
+              },
+              "embeddingModel": {
+                "type": "string",
+                "enum": [
+                  "text-embedding-v3",
+                  "text-embedding-v4",
+                  "qwen3.7-text-embedding",
+                  "qwen3.7-text-embedding-flash"
+                ]
+              },
+              "embeddingDimension": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "chunkConfiguration": {
+                "type": "object",
+                "properties": {
+                  "strategy": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "AUTO",
+                      "BY_LENGTH",
+                      "BY_SEPARATOR",
+                      "BY_HEADING"
+                    ]
+                  },
+                  "separator": {
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "maxChunkSize": {
+                    "type": "integer",
+                    "format": "int32",
+                    "maximum": "6000",
+                    "minimum": "1"
+                  },
+                  "overlapSize": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "headingLevel": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "preprocessRules": {
+                    "type": "object",
+                    "properties": {
+                      "replaceConsecutiveWhitespace": {
+                        "type": "boolean"
+                      },
+                      "removeUrlsAndEmails": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "searchConfiguration": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "KEYWORD",
+                      "VECTOR",
+                      "HYBRID"
+                    ]
+                  },
+                  "topK": {
+                    "type": "integer",
+                    "format": "int32",
+                    "maximum": "100",
+                    "minimum": "1"
+                  },
+                  "rankAlgorithm": {
+                    "type": "string",
+                    "enum": [
+                      "RRF",
+                      "WEIGHTED"
+                    ]
+                  },
+                  "rrfK": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": "1"
+                  },
+                  "vectorWeight": {
+                    "type": "number",
+                    "format": "double",
+                    "maximum": "1",
+                    "minimum": "0"
+                  },
+                  "rerankEnabled": {
+                    "type": "boolean"
+                  },
+                  "rerankModel": {
+                    "type": "string",
+                    "enum": [
+                      "qwen3-rerank",
+                      "qwen3.7-text-rerank",
+                      "gte-rerank-v2",
+                      "qwen3-vl-rerank"
+                    ]
+                  }
+                }
+              },
+              "lastError": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "nullable": true
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "regionId": {
+                "type": "string"
+              },
+              "metadataSchema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "maxLength": 64
+                    },
+                    "type": {
+                      "type": "string",
+                      "required": true,
+                      "enum": [
+                        "STRING",
+                        "LONG",
+                        "DOUBLE",
+                        "BOOLEAN",
+                        "DATETIME"
+                      ]
+                    },
+                    "valueMode": {
+                      "type": "string",
+                      "required": true,
+                      "enum": [
+                        "CONSTANT",
+                        "SYSTEM_VARIABLE"
+                      ]
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GetKnowledgeBase": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "tenantId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Creating",
+                "Active",
+                "CreateFailed",
+                "Deleting",
+                "DeleteFailed",
+                "Deleted"
+              ]
+            },
+            "embeddingModel": {
+              "type": "string",
+              "enum": [
+                "text-embedding-v3",
+                "text-embedding-v4",
+                "qwen3.7-text-embedding",
+                "qwen3.7-text-embedding-flash"
+              ]
+            },
+            "embeddingDimension": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "nullable": true
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "regionId": {
+              "type": "string"
+            },
+            "metadataSchema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "STRING",
+                      "LONG",
+                      "DOUBLE",
+                      "BOOLEAN",
+                      "DATETIME"
+                    ]
+                  },
+                  "valueMode": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "CONSTANT",
+                      "SYSTEM_VARIABLE"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "UpdateKnowledgeBase": {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "clientToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 127
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "tenantId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Creating",
+                "Active",
+                "CreateFailed",
+                "Deleting",
+                "DeleteFailed",
+                "Deleted"
+              ]
+            },
+            "embeddingModel": {
+              "type": "string",
+              "enum": [
+                "text-embedding-v3",
+                "text-embedding-v4",
+                "qwen3.7-text-embedding",
+                "qwen3.7-text-embedding-flash"
+              ]
+            },
+            "embeddingDimension": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "nullable": true
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "regionId": {
+              "type": "string"
+            },
+            "metadataSchema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "STRING",
+                      "LONG",
+                      "DOUBLE",
+                      "BOOLEAN",
+                      "DATETIME"
+                    ]
+                  },
+                  "valueMode": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "CONSTANT",
+                      "SYSTEM_VARIABLE"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "DeleteKnowledgeBase": {
+    "method": "DELETE",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "tenantId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "Creating",
+                "Active",
+                "CreateFailed",
+                "Deleting",
+                "DeleteFailed",
+                "Deleted"
+              ]
+            },
+            "embeddingModel": {
+              "type": "string",
+              "enum": [
+                "text-embedding-v3",
+                "text-embedding-v4",
+                "qwen3.7-text-embedding",
+                "qwen3.7-text-embedding-flash"
+              ]
+            },
+            "embeddingDimension": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "searchConfiguration": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "KEYWORD",
+                    "VECTOR",
+                    "HYBRID"
+                  ]
+                },
+                "topK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "100",
+                  "minimum": "1"
+                },
+                "rankAlgorithm": {
+                  "type": "string",
+                  "enum": [
+                    "RRF",
+                    "WEIGHTED"
+                  ]
+                },
+                "rrfK": {
+                  "type": "integer",
+                  "format": "int32",
+                  "minimum": "1"
+                },
+                "vectorWeight": {
+                  "type": "number",
+                  "format": "double",
+                  "maximum": "1",
+                  "minimum": "0"
+                },
+                "rerankEnabled": {
+                  "type": "boolean"
+                },
+                "rerankModel": {
+                  "type": "string",
+                  "enum": [
+                    "qwen3-rerank",
+                    "qwen3.7-text-rerank",
+                    "gte-rerank-v2",
+                    "qwen3-vl-rerank"
+                  ]
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "nullable": true
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "regionId": {
+              "type": "string"
+            },
+            "metadataSchema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "STRING",
+                      "LONG",
+                      "DOUBLE",
+                      "BOOLEAN",
+                      "DATETIME"
+                    ]
+                  },
+                  "valueMode": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "CONSTANT",
+                      "SYSTEM_VARIABLE"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "BeginAssetUpload": {
+    "method": "POST",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/begin-upload",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "clientToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "overwrite": {
+              "type": "boolean"
+            },
+            "fileName": {
+              "type": "string",
+              "required": true,
+              "maxLength": 255
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            },
+            "sourceUri": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "sourceETag": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "sourceModifiedTime": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "uploadId": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "uploadUrl": {
+              "type": "string"
+            },
+            "expiresAt": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "CompleteAssetUpload": {
+    "method": "POST",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/complete-upload",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "uploadId": {
+              "type": "string",
+              "required": true
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "sourceType": {
+              "type": "string"
+            },
+            "sourceUri": {
+              "type": "string"
+            },
+            "sourceModifiedTime": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ListAssets": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "fileNamePrefix",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "maxLength": 255
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "UPLOADING",
+            "PENDING",
+            "PROCESSING",
+            "COMPLETED",
+            "FAILED",
+            "DELETING",
+            "DELETED"
+          ]
+        }
+      },
+      {
+        "name": "maxResults",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": "100",
+          "minimum": "0",
+          "default": "20"
+        }
+      },
+      {
+        "name": "nextToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "nextToken": {
+          "type": "string"
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string"
+              },
+              "knowledgeBaseId": {
+                "type": "string"
+              },
+              "workspaceId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "contentType": {
+                "type": "string"
+              },
+              "sizeBytes": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "chunkCount": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "sourceType": {
+                "type": "string"
+              },
+              "sourceUri": {
+                "type": "string"
+              },
+              "sourceModifiedTime": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "chunkConfiguration": {
+                "type": "object",
+                "properties": {
+                  "strategy": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "AUTO",
+                      "BY_LENGTH",
+                      "BY_SEPARATOR",
+                      "BY_HEADING"
+                    ]
+                  },
+                  "separator": {
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "maxChunkSize": {
+                    "type": "integer",
+                    "format": "int32",
+                    "maximum": "6000",
+                    "minimum": "1"
+                  },
+                  "overlapSize": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "headingLevel": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "preprocessRules": {
+                    "type": "object",
+                    "properties": {
+                      "replaceConsecutiveWhitespace": {
+                        "type": "boolean"
+                      },
+                      "removeUrlsAndEmails": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "UPLOADING",
+                  "PENDING",
+                  "PROCESSING",
+                  "COMPLETED",
+                  "FAILED",
+                  "DELETING",
+                  "DELETED"
+                ]
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "publishedResultAvailable": {
+                "type": "boolean"
+              },
+              "lastError": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "metadata": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "required": true,
+                      "maxLength": 64
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GetAsset": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "sourceType": {
+              "type": "string"
+            },
+            "sourceUri": {
+              "type": "string"
+            },
+            "sourceModifiedTime": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "UpdateAsset": {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "sourceType": {
+              "type": "string"
+            },
+            "sourceUri": {
+              "type": "string"
+            },
+            "sourceModifiedTime": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "DeleteAsset": {
+    "method": "DELETE",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkCount": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "sourceType": {
+              "type": "string"
+            },
+            "sourceUri": {
+              "type": "string"
+            },
+            "sourceModifiedTime": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "chunkConfiguration": {
+              "type": "object",
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "required": true,
+                  "enum": [
+                    "AUTO",
+                    "BY_LENGTH",
+                    "BY_SEPARATOR",
+                    "BY_HEADING"
+                  ]
+                },
+                "separator": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "maxChunkSize": {
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": "6000",
+                  "minimum": "1"
+                },
+                "overlapSize": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "headingLevel": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "preprocessRules": {
+                  "type": "object",
+                  "properties": {
+                    "replaceConsecutiveWhitespace": {
+                      "type": "boolean"
+                    },
+                    "removeUrlsAndEmails": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "required": true,
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GetAssetDownloadUrl": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/download-url",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "downloadUrl": {
+              "type": "string"
+            },
+            "expiresAt": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ListChunks": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/chunks",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "keyword",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      {
+        "name": "enabled",
+        "in": "query",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      {
+        "name": "maxResults",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "maximum": "100",
+          "minimum": "0",
+          "default": "20"
+        }
+      },
+      {
+        "name": "nextToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "nextToken": {
+          "type": "string"
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string"
+              },
+              "chunkSeq": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": "1"
+              },
+              "chunkToken": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              },
+              "titlePath": {
+                "type": "string"
+              },
+              "sourceLocation": {
+                "type": "string"
+              },
+              "chunkSize": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GetChunk": {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/chunks/{chunkSeq}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "chunkSeq",
+        "in": "path",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "minimum": "1"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "chunkSeq": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": "1"
+            },
+            "chunkToken": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "titlePath": {
+              "type": "string"
+            },
+            "sourceLocation": {
+              "type": "string"
+            },
+            "chunkSize": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "UpdateChunk": {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/chunks/{chunkSeq}",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "chunkSeq",
+        "in": "path",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "minimum": "1"
+        }
+      },
+      {
+        "name": "clientToken",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "chunkToken": {
+              "type": "string",
+              "required": true
+            },
+            "content": {
+              "type": "string",
+              "maxLength": 32768
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "chunkUpdate": {
+              "type": "object",
+              "properties": {
+                "clientToken": {
+                  "type": "string"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "chunkSeq": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "ACCEPTED",
+                          "SUCCEEDED",
+                          "FAILED"
+                        ]
+                      },
+                      "success": {
+                        "type": "boolean",
+                        "nullToEmpty": false
+                      },
+                      "failureReason": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "totalCount": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "failedCount": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "expiresAt": {
+                  "type": "string"
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "updatedAt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "UpdateChunks": {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/chunks",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "assetId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "chunks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "chunkSeq": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": true,
+                    "minimum": "1"
+                  },
+                  "chunkToken": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "enabled": {
+                    "type": "boolean",
+                    "required": true
+                  }
+                }
+              },
+              "required": true
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string"
+            },
+            "knowledgeBaseId": {
+              "type": "string"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "UPLOADING",
+                "PENDING",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "DELETING",
+                "DELETED"
+              ]
+            },
+            "publishedResultAvailable": {
+              "type": "boolean"
+            },
+            "chunkUpdate": {
+              "type": "object",
+              "properties": {
+                "clientToken": {
+                  "type": "string"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "chunkSeq": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "ACCEPTED",
+                          "SUCCEEDED",
+                          "FAILED"
+                        ]
+                      },
+                      "success": {
+                        "type": "boolean",
+                        "nullToEmpty": false
+                      },
+                      "failureReason": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "totalCount": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "failedCount": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "expiresAt": {
+                  "type": "string"
+                }
+              }
+            },
+            "lastError": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "updatedAt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "SearchKnowledgeBase": {
+    "method": "POST",
+    "path": "/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/search",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "knowledgeBaseId",
+        "in": "path",
+        "schema": {
+          "type": "string",
+          "required": true
+        }
+      },
+      {
+        "name": "body",
+        "in": "formData",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "required": true,
+              "maxLength": 4096
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "KEYWORD",
+                "VECTOR",
+                "HYBRID"
+              ]
+            },
+            "topK": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": "100",
+              "minimum": "1"
+            },
+            "metadataFilter": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "rerank": {
+              "type": "boolean"
+            },
+            "rrfK": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": "1"
+            },
+            "rankAlgorithm": {
+              "type": "string",
+              "enum": [
+                "RRF",
+                "WEIGHTED"
+              ]
+            },
+            "vectorWeight": {
+              "type": "number",
+              "format": "double",
+              "maximum": "1",
+              "minimum": "0"
+            },
+            "rerankModel": {
+              "type": "string",
+              "enum": [
+                "qwen3-rerank",
+                "qwen3.7-text-rerank",
+                "gte-rerank-v2",
+                "qwen3-vl-rerank"
+              ]
+            }
+          },
+          "required": true,
+          "parseType": "json"
+        }
+      }
+    ],
+    "response": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "httpStatusCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "code": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "timeSpent": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "scoreType": {
+              "type": "string",
+              "enum": [
+                "keyword",
+                "vector",
+                "rrf",
+                "weighted",
+                "rerank"
+              ]
+            },
+            "chunks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string"
+                  },
+                  "assetName": {
+                    "type": "string"
+                  },
+                  "chunkSeq": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "chunkToken": {
+                    "type": "string"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "titlePath": {
+                    "type": "string"
+                  },
+                  "sourceLocation": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "scores": {
+                    "type": "object",
+                    "properties": {
+                      "vector": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "keyword": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "fusion": {
+                        "type": "number",
+                        "format": "double"
+                      },
+                      "rerank": {
+                        "type": "number",
+                        "format": "double"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

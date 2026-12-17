@@ -1,0 +1,241 @@
+{
+  "timeoutSeconds": 300,
+  "resources": {
+    "managed-agents": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture",
+        "model": {
+          "modelConnectionId": "<existing-test-model-connection-id>",
+          "modelName": "<available-model-name>"
+        },
+        "instruction": "Reply briefly. Synthetic API E2E agent.",
+        "runtime": {
+          "compute": {
+            "computeClass": "INTERACTIVE"
+          },
+          "sessionPolicy": {
+            "type": "DISABLED"
+          }
+        }
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "custom-agents": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture",
+        "artifact": {
+          "port": 8080,
+          "container": {
+            "type": "custom"
+          }
+        },
+        "customImage": {
+          "image": "<available-enterprise-acr-image>"
+        },
+        "runtime": {
+          "compute": {
+            "computeClass": "INTERACTIVE"
+          },
+          "sessionPolicy": {
+            "type": "DISABLED"
+          }
+        }
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "external-agents": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture"
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "model-connections": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture",
+        "endpoint": "<test-model-provider-endpoint>",
+        "protocol": "<supported-protocol>",
+        "providerType": "<supported-provider-type>",
+        "apiKeys": [
+          "<test-provider-key>"
+        ]
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "models": {
+      "create": {
+        "modelName": "<available-model-name>",
+        "description": "Synthetic API E2E fixture"
+      },
+      "readyStatuses": [
+        ""
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "credentials": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture",
+        "credentialType": "<supported-credential-type>",
+        "credentialMetadata": "<valid-credential-metadata-json>"
+      },
+      "readyStatuses": [
+        ""
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "mcp-servers": {
+      "create": {
+        "name": "{{name}}",
+        "description": "Synthetic API E2E fixture",
+        "type": "<supported-remote-mcp-type>",
+        "addresses": [
+          "<test-remote-mcp-url>"
+        ]
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    },
+    "memorystores": {
+      "create": {
+        "memoryStoreName": "{{name}}",
+        "description": "Synthetic API E2E fixture"
+      },
+      "readyStatuses": [
+        "<documented-ready-status>"
+      ],
+      "update": {
+        "description": "{{name}} updated"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} updated"
+      }
+    }
+  },
+  "sources": {
+    "oss": {
+      "create": {
+        "description": "{{name}} source",
+        "source": {
+          "sourceOSSParameters": {
+            "bucketName": "<test-only-oss-bucket>",
+            "prefix": "e2e/"
+          }
+        },
+        "roleName": "AliyunAgentCoreKnowledgeBaseDefaultRole"
+      },
+      "update": {
+        "description": "{{name}} source updated",
+        "source": {
+          "sourceOSSParameters": {
+            "bucketName": "<test-only-oss-bucket>",
+            "prefix": "e2e/"
+          }
+        },
+        "roleName": "AliyunAgentCoreKnowledgeBaseDefaultRole"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} source updated"
+      },
+      "runningStatus": "<documented-running-status>",
+      "pausedStatus": "<documented-paused-status>"
+    },
+    "feishu": {
+      "create": {
+        "description": "{{name}} source",
+        "source": {
+          "sourceFeiShuDocsParameters": {
+            "appId": "<test-feishu-app-id>",
+            "appSecret": "<test-feishu-app-secret>",
+            "knowledgeSpaceName": "<test-feishu-space>"
+          }
+        },
+        "roleName": "AliyunAgentCoreKnowledgeBaseDefaultRole"
+      },
+      "update": {
+        "description": "{{name}} source updated",
+        "source": {
+          "sourceFeiShuDocsParameters": {
+            "appId": "<test-feishu-app-id>",
+            "appSecret": "<test-feishu-app-secret>",
+            "knowledgeSpaceName": "<test-feishu-space>"
+          }
+        },
+        "roleName": "AliyunAgentCoreKnowledgeBaseDefaultRole"
+      },
+      "expectedAfterUpdate": {
+        "/description": "{{name}} source updated"
+      },
+      "runningStatus": "<documented-running-status>",
+      "pausedStatus": "<documented-paused-status>"
+    }
+  },
+  "memory": {
+    "task": {
+      "completedStatus": "<documented-memory-task-success-status>"
+    }
+  },
+  "chat": {
+    "target": {
+      "agentId": "<existing-test-agent-with-public-agui-endpoint>",
+      "promptVariables": {}
+    },
+    "stopTarget": {
+      "agentId": "<test-custom-agent-running-fixtures-agui-agent>",
+      "promptVariables": {},
+      "stopTimeoutSeconds": 10
+    }
+  }
+}

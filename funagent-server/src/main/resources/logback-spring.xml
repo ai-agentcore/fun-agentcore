@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 日志落盘目录，来自 application.yml app.logging.path，默认 logs -->
+    <springProperty scope="context" name="LOG_PATH" source="app.logging.path" defaultValue="logs"/>
+
+    <!-- 控制台输出：便于 java -jar 运行时在终端看到启动错误与日志 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 访问日志：仅由 AccessLog logger 写入，超过 1GB 轮转为 access.log.1, access.log.2 ... -->
+    <appender name="ACCESS_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/access.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/access.log.%i</fileNamePattern>
+            <minIndex>1</minIndex>
+            <maxIndex>10</maxIndex>
+        </rollingPolicy>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>1GB</maxFileSize>
+        </triggeringPolicy>
+        <encoder>
+            <pattern>%msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 系统日志：应用与框架日志，超过 1GB 轮转为 system.log.1, system.log.2 ... -->
+    <appender name="SYSTEM_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/system.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/system.log.%i</fileNamePattern>
+            <minIndex>1</minIndex>
+            <maxIndex>10</maxIndex>
+        </rollingPolicy>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>1GB</maxFileSize>
+        </triggeringPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 访问日志独立 logger：仅写入 access.log，不写入 system.log -->
+    <logger name="com.funagent.core.logging.AccessLog" level="INFO" additivity="false">
+        <appender-ref ref="ACCESS_FILE"/>
+    </logger>
+
+    <!-- 仅启动阶段输出到控制台：Spring Boot 启动、Web 容器、应用主类等 -->
+    <logger name="org.springframework.boot" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="org.springframework.boot.web.servlet" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="org.springframework.boot.logging" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="org.springframework.context" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="com.funagent.FunAgentApplication" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="com.funagent.config.FlywayConfig" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="com.zaxxer.hikari" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="org.apache.catalina" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+    <logger name="org.flywaydb" level="INFO" additivity="true">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <logger name="com.aliyun.tea.TeaModel" level="ERROR"/>
+
+    <!-- Root：仅写入 system.log，不输出到控制台 -->
+    <root level="INFO">
+        <appender-ref ref="SYSTEM_FILE"/>
+    </root>
+</configuration>

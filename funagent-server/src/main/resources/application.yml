@@ -1,0 +1,91 @@
+logging:
+  level:
+    com.aliyun.tea.TeaModel: error
+spring:
+  mvc:
+    async:
+      request-timeout: 600000  # 10 分钟（毫秒）
+  datasource:
+    url: jdbc:mariadb://${db.host}:${db.port}/${db.name}?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: ${db.username}
+    password: ${db.password}
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      # 短于 DB wait_timeout，避免使用已被服务端关闭的连接导致 validate 报错（1 小时）
+      max-lifetime: 3600000
+      # 空闲连接保活（毫秒），降低被中间件断开的概率
+      keepalive-time: 300000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 52MB
+
+db:
+  host: ${DB_HOST:localhost}
+  port: ${DB_PORT:3306}
+  # AgentCore FunAgent uses an independent database schema.
+  name: ${DB_NAME:agentcore_funagent}
+  username: ${DB_USERNAME:root}
+  password: ${DB_PASSWORD:12345678}
+
+# 日志落盘目录（相对项目工作目录），默认 logs；生产可用环境变量 APP_LOGGING_PATH 覆盖
+app:
+  logging:
+    path: ${APP_LOGGING_PATH:logs}
+  flyway:
+    auto-repair: true
+  # 凭证 AES-256 加密密钥（base64 编码的 32 字节），生产环境请通过环境变量覆盖
+  # 生成示例: openssl rand -base64 32
+  credential-encryption-key: ${APP_CREDENTIAL_ENCRYPTION_KEY:UjEBeuef4nKODHWLO+mNUnP3Q2N8WKjW+Nk9VtMrg4k=}
+  # 启动时同步管理员：无记录则插入；有记录则更新 created_at 最早一条。环境变量优先 ADMIN_NAME、ADMIN_SECRET，其次 APP_ADMIN_*。默认 admin/admin
+  admin:
+    init:
+      username: ${ADMIN_NAME:${APP_ADMIN_USERNAME:admin}}
+      password: ${ADMIN_SECRET:${APP_ADMIN_PASSWORD:admin}}
+
+jwt:
+  secret: ${JWT_SECRET:YourFunAgentJWTSecret}
+  expiration: ${JWT_EXPIRATION:24h}
+
+# OIDC/SSO 客户端配置由数据库 auth_config 提供，不在此配置 client-id、client-secret、scope 等敏感或环境相关项
+# spring.security.oauth2.client 的 registration/provider 在运行时从 DB 加载（见 ClientRegistrationRepository）
+
+# FunAgent 版本与公告（可选）
+funagent:
+  version: 1.0.0
+  announcement:
+    external-url: ${ANNOUNCEMENT_EXTERNAL_URL:}
+# 阿里云 AgentCore OpenAPI 配置。默认端点为 agentcore.{regionId}.aliyuncs.com；
+# 预发等环境可显式设置 AGENTCORE_ENDPOINT=agentcore-pre.aliyuncs.com。
+aliyun:
+  agentcore:
+    endpoint: ${AGENTCORE_ENDPOINT:}
+    # 可选覆盖；不配置时按当前地域选择下面的官方记忆 MCP 模板。
+    memory-mcp-market-item-id: ${AGENTCORE_MEMORY_MCP_MARKET_ITEM_ID:}
+    # 来源：AgentCore 控制台 MEMORY_MCP_TEMPLATE_ID，2026-11-08 核验。
+    memory-mcp-market-item-ids:
+      cn-hangzhou: mcp-market-a98c7f5361d148219251a8412e10c392
+      cn-beijing: mcp-market-37ddc73ebb904f1a924410f6775c8c53
+      cn-shanghai: mcp-market-fe9b74bbb69e4dab93be98ea914d30a0
+      cn-shenzhen: mcp-market-76989b4bf01f4f33b745a84d77a652bb
+      cn-hongkong: mcp-market-9cf8e2a8389e433589df84c068d45781
+      ap-southeast-1: mcp-market-04262a0b3bd24ab8b45fbdb529ed61c5
+    # 普通用户不需要感知执行角色；未显式配置时根据系统设置中的 ALIYUN_UID 使用 AgentCore 默认角色。
+    memory-mcp-execution-role-arn: ${AGENTCORE_MEMORY_MCP_EXECUTION_ROLE_ARN:}
+
+springdoc:
+  api-docs:
+    enabled: true
+    # WebMvcConfig adds /api to every RestController, including springdoc's API-doc controller.
+    path: /funagent/v3/api-docs
+  swagger-ui:
+    path: /api/funagent/swagger-ui.html
+    disable-swagger-default-url: true
+  packages-to-scan: com.funagent.controller

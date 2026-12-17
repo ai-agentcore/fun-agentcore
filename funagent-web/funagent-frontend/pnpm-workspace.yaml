@@ -1,0 +1,15 @@
+packages: []
+allowBuilds:
+  '@alicloud/alfa-react': true
+  '@alicloud/console-toolkit-plugin-babel': true
+  '@alicloud/console-toolkit-plugin-webpack': true
+  '@alicloud/mkcert-bin': true
+  '@parcel/watcher': true
+  core-js: true
+  core-js-pure: true
+  ejs: true
+  esbuild: true
+  fsevents: true
+  msw: true
+  styled-components: true
+  swiper: true

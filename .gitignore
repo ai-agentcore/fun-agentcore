@@ -1,0 +1,58 @@
+### Java ###
+*.class
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Logs (server-log) ###
+**/logs
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### VS Code ###
+.vscode/
+
+### AI Coding Assistants ###
+.cursor/
+.qoder/
+
+### Git worktrees (local) ###
+.worktrees/
+
+### Mac OS ###
+.DS_Store
+
+package-lock.json
+
+.clinerules/
+
+### Node ###
+**/node_modules/
+
+### Dist ###
+funagent-web/funagent-frontend/dist/
+funagent-web/funagent-admin/dist/
+.pnpm-store
+
+### Local SDK binaries ###
+funagent-server/lib/*.jar
+
+### wecom
+funagent-server/src/main/resources/static/WW*
+
+# Local cloud E2E dependencies and test credentials
+/funagent-e2e-cases/cloud-fixtures.local.json
